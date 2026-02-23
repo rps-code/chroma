@@ -1,14 +1,12 @@
-export const useChroma = () => {
-  interface ChromaColorSet {
-    [title: string]: `oklch(${string})`
-  }
+import type { ChromaColorSet } from '~/types/types'
 
+export const useChroma = () => {
   const colors = useState<ChromaColorSet>('chroma-colors', () => ({}))
 
   const applyColors = async (newColors: ChromaColorSet) => {
-    for (const [key, value] of Object.entries(newColors)) {
-      document.documentElement.style.setProperty(`--color-${key}`, value)
-      colors.value[key] = value
+    for (const [key, color] of Object.entries(newColors)) {
+      document.documentElement.style.setProperty(`--color-${key}`, color.oklch)
+      colors.value[key] = color
     }
   }
 

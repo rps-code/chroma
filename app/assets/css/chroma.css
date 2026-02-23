@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 
+/* Potentially a limited option of names/custom options, or a script to dynamically write to file. Rebuild required still. */
 @theme {
   --color-primary: oklch(0 0 0);
   --color-secondary: oklch(0 0 0);
